@@ -31767,6 +31767,381 @@ body {
 </body>
 </html>
 
+22-12 -2
+
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mensaje In-App</title>
+
+<style>
+
+a.full-background {
+    display: block;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    text-decoration: none;
+}
+
+body {
+    margin: 0;
+    background-color: rgba(0, 0, 0, 0.7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    font-family: 'Inter', sans-serif;
+}
+
+.inapp-container {
+    position: relative;
+    width: 330px;
+    height: 600px;
+    background-image: url('https://braze-images.com/appboy/communication/assets/image_assets/images/6b2aa0ad94f08500913070fe/original.png?1797955755');
+    background-size: cover;
+    background-position: center;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    overflow: visible;
+    color: #1677D8;
+}
+
+.boton-descubre {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 220px;
+    height: 50px;
+    background-color: white;
+    color: #004c97;
+    border: none;
+    border-radius: 10px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.Texto-abajo {
+    position: absolute;
+    bottom: 120px;
+    width: 100%;
+    text-align: center;
+    font-size: 24px;
+    font-weight: bold;
+    color: #ffffff;
+    font-family: 'Inter', sans-serif;
+}
+
+.close-button {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    color: rgb(0, 0, 0);
+    border: none;
+    border-radius: 50%;
+    width: 28px;
+    height: 28px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    line-height: 28px;
+    text-align: center;
+    text-decoration: none;
+}
+
+.countdown {
+    position: absolute;
+    bottom: 60px;
+    width: 100%;
+    font-family: 'Inter', sans-serif;
+    text-align: center;
+    display: flex;
+    justify-content: center;
+    gap: 5px;
+    font-size: 14px;
+}
+
+.countdown div {
+    background-color: #ffffff;
+    border-radius: 10px;
+    padding: 8px;
+    min-width: 50px;
+}
+
+.countdown .number {
+    font-size: 20px;
+    font-weight: bold;
+    display: block;
+}
+
+.countdown .label {
+    font-size: 12px;
+}
+
+.img_flo {
+    position: absolute;
+    bottom: 28px;
+    width: 220px;
+    height: 45px;
+    right: 58px;
+    overflow: visible;
+}
+
+.img_flo8 {
+    position: absolute;
+    top: 120px;
+    width: 3%;
+    right: -30px;
+    overflow: visible;
+}
+
+.monto-contenedor {
+    position: absolute;
+    bottom: 164px;
+    width: 100%;
+    text-align: center;
+    color: #004C97;
+    font-family: 'Inter', sans-serif;
+    font-size: clamp(16px, 4vw, 24px);
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes bounceInOut {
+    0% { transform: translate(0); }
+    25% { transform: translateX(-2px); }
+    50% { transform: translateX(2px); }
+    75% { transform: translateX(-2px); }
+    100% { transform: translateX(0px); }
+}
+
+.anim1 {
+    animation: fadeInUp 3s ease infinite alternate;
+}
+
+.anim7 {
+    animation: bounceInOut 1.0s infinite;
+}
+
+/* ESTRELLAS FUGACES */
+
+.estrellas-fondo {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.estrella-caida {
+    position: absolute;
+    top: 0;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+}
+
+.estrella-caida img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* IZQUIERDA A DERECHA */
+
+@keyframes estrellaDerecha1 {
+    0% {
+        transform: translate(-50px, 100px);
+        opacity: 0;
+    }
+
+    10% {
+        opacity: 1;
+    }
+
+    90% {
+        opacity: 1;
+    }
+
+    100% {
+        transform: translate(450px, -30px);
+        opacity: 0;
+    }
+}
+
+@keyframes estrellaDerecha2 {
+    0% {
+        transform: translate(-50px, 350px);
+        opacity: 0;
+    }
+
+    10% {
+        opacity: 1;
+    }
+
+    90% {
+        opacity: 1;
+    }
+
+    100% {
+        transform: translate(450px, 250px);
+        opacity: 0;
+    }
+}
+
+/* DERECHA A IZQUIERDA */
+
+@keyframes estrellaIzquierda1 {
+    0% {
+        transform: translate(450px, 150px);
+        opacity: 0;
+    }
+
+    10% {
+        opacity: 1;
+    }
+
+    90% {
+        opacity: 1;
+    }
+
+    100% {
+        transform: translate(-100px, 30px);
+        opacity: 0;
+    }
+}
+
+@keyframes estrellaIzquierda2 {
+    0% {
+        transform: translate(450px, 400px);
+        opacity: 0;
+    }
+
+    10% {
+        opacity: 1;
+    }
+
+    90% {
+        opacity: 1;
+    }
+
+    100% {
+        transform: translate(-100px, 300px);
+        opacity: 0;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- ESTRELLAS FUGACES -->
+
+<div class="estrellas-fondo">
+
+    <!-- ESTRELLA 1: IZQUIERDA A DERECHA -->
+
+    <div class="estrella-caida"
+         style="left: 8%; width: 22px; animation-name: estrellaDerecha1; animation-duration: 8s; animation-delay: 0s;">
+
+        <img src="https://braze-images.com/appboy/communication/assets/image_assets/images/6b2aa3e117ec9b0090b75733/original.png?1797956576" alt="">
+
+    </div>
+
+    <!-- ESTRELLA 2: IZQUIERDA A DERECHA -->
+
+    <div class="estrella-caida"
+         style="left: 15%; width: 30px; animation-name: estrellaDerecha2; animation-duration: 11s; animation-delay: -4s;">
+
+        <img src="https://braze-images.com/appboy/communication/assets/image_assets/images/6b2aa3e117ec9b0090b75733/original.png?1797956576" alt="">
+
+    </div>
+
+    <!-- ESTRELLA 3: DERECHA A IZQUIERDA -->
+
+    <div class="estrella-caida"
+         style="right: 8%; width: 25px; animation-name: estrellaIzquierda1; animation-duration: 9s; animation-delay: -2s;">
+
+        <img src="https://braze-images.com/appboy/communication/assets/image_assets/images/6b2aa3e117ec9b0090b75733/original.png?1797956576" alt="">
+
+    </div>
+
+    <!-- ESTRELLA 4: DERECHA A IZQUIERDA -->
+
+    <div class="estrella-caida"
+         style="right: 12%; width: 18px; animation-name: estrellaIzquierda2; animation-duration: 12s; animation-delay: -6s;">
+
+        <img src="https://braze-images.com/appboy/communication/assets/image_assets/images/6b2aa3e117ec9b0090b75733/original.png?1797956576" alt="">
+
+    </div>
+
+</div>
+
+<!-- CONTENEDOR IN-APP -->
+
+<div class="inapp-container">
+
+    <a href="bgeneralprod://personal/credit-card/renewal-form"
+       class="full-background"
+       onclick="brazeBridge.logClick('0');
+
+       brazeBridge.logCustomEvent('Interaccion', {
+          inapp_id: 'TCRACT-RENOSTC-M-mix_mesproximo_202612_22',
+          action: 'body_clic'
+       })">
+    </a>
+
+    <div class="container-llamada">
+
+        <div class="monto-contenedor">
+
+            <p>
+                <b>¡Tu<br> tarjeta<br> está por vencer </b>
+            </p>
+
+        </div>
+
+    </div>
+
+    <button class="close-button"
+        onclick="brazeBridge.logClick('Close Message');
+
+        brazeBridge.logCustomEvent('Interaccion', {
+            inapp_id: 'TCRACT-RENOSTC-M-mix_mesproximo_202612_22',
+            action: 'Close Message'
+        });
+
+        brazeBridge.closeMessage()">X</button>
+
+</div>
+
+</body>
+</html>
+
 
 
 
